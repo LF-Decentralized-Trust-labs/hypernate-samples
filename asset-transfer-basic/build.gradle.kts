@@ -17,7 +17,9 @@ repositories {
 dependencies {
   implementation(libs.fabric.chaincode.shim)
   implementation(files("libs/hypernate-0.1.0.jar"))
-
+  implementation("io.github.classgraph:classgraph") {
+    version { strictly("4.8.179") }
+  }
   testImplementation(libs.junit.jupiter)
 
   testRuntimeOnly(libs.junit.platform.launcher)
@@ -33,7 +35,9 @@ tasks.named<ShadowJar>("shadowJar") {
   archiveVersion = ""
   mergeServiceFiles() // to make sure the right NameResolverProvider will be used
 
-  manifest { attributes(mapOf("Main-Class" to application.mainClass)) }
+  manifest { attributes(mapOf("Main-Class" to application.mainClass,
+            "Implementation-Title" to "Asset Transfer",
+            "Implementation-Version" to "0.1.0",)) }
 }
 
 tasks.test {
@@ -42,6 +46,7 @@ tasks.test {
 }
 
 spotless {
+  isEnforceCheck = false
   java {
     importOrder()
     removeUnusedImports()

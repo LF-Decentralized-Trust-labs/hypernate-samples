@@ -49,7 +49,9 @@ public class AssetTransfer implements HypernateContract {
       final String color,
       final int size,
       final String owner,
-      final int appraisedValue) {
+      final int appraisedValue
+      //,final int weight
+    ) {
     try {
       ctx.getRegistry()
           .mustCreate(
@@ -59,6 +61,7 @@ public class AssetTransfer implements HypernateContract {
                   .size(size)
                   .owner(owner)
                   .appraisedValue(appraisedValue)
+                  //.weight(weight)
                   .build());
     } catch (final EntityExistsException _e) {
       final String errorMessage = String.format("Asset %s already exists", assetID);
@@ -177,7 +180,9 @@ public class AssetTransfer implements HypernateContract {
       final String color,
       final int size,
       final String owner,
-      final int appraisedValue) {
+      final int appraisedValue
+      //,final int weight
+    ) {
     Asset updatedAsset =
         Asset.builder()
             .assetID(assetID)
@@ -185,6 +190,7 @@ public class AssetTransfer implements HypernateContract {
             .size(size)
             .owner(owner)
             .appraisedValue(appraisedValue)
+            //.weight(weight)
             .build();
     try {
       ctx.getRegistry().mustUpdate(updatedAsset);
