@@ -9,7 +9,7 @@ import lombok.experimental.FieldNameConstants;
 import org.hyperledger.fabric.contract.annotation.DataType;
 import org.hyperledger.fabric.contract.annotation.Property;
 
-@SchemaVersion(1)
+@SchemaVersion(2)
 @Builder(toBuilder = true)
 @FieldNameConstants
 @PrimaryKey(@AttributeInfo(name = Asset.Fields.assetID))
@@ -20,5 +20,5 @@ public record Asset(
     @Property int size,
     @Property int appraisedValue,
     @Property String owner
-    //,@Property int weight
+    ,@Property int weight
     ) {}
